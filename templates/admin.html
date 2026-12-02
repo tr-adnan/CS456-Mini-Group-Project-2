@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin - Secure Student Grade Portal{% endblock %}
+{% block content %}
+  <h1>Administrator dashboard</h1>
+  {% for s in students %}
+    <section>
+      <h2><a href="{{ url_for('main.student_record', student_id=s['id']) }}">{{ s['name'] }}</a>
+          <small>({{ s['username'] }}, {{ s['email'] }})</small></h2>
+      <table>
+        <tr><th>Course</th><th>Grade</th><th>Change grade</th></tr>
+        {% for gr in grades_by_student[s['id']] %}
+          <tr>
+            <td>{{ gr['course'] }}</td>
+            <td>{{ gr['grade'] }}</td>
+            <td>
+              <form method="post" action="{{ url_for('main.update_grade', grade_id=gr['id']) }}" class="inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <select name="grade">
+                  {% for vg in valid_grades %}
+                    <option value="{{ vg }}" {% if vg == gr['grade'] %}selected{% endif %}>{{ vg }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit">Update</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </table>
+    </section>
+  {% endfor %}
+{% endblock %}

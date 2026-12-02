@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Welcome</h1>
+  <p>Students can log in to view their grades and update their profile.
+     Administrators can view all students and change grades.</p>
+  {% if g.user %}
+    <p><a href="{{ url_for('main.dashboard') }}">Go to your dashboard</a></p>
+  {% else %}
+    <p><a href="{{ url_for('main.login') }}">Log in</a> to continue.</p>
+  {% endif %}
+{% endblock %}
