@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ status }} {{ title }}{% endblock %}
+{% block content %}
+  <h1>{{ status }} {{ title }}</h1>
+  {% if status == 403 %}<p>You do not have permission to access this resource.</p>{% endif %}
+  {% if message %}<p>{{ message }}</p>{% endif %}
+  <p><a href="{{ url_for('main.index') }}">Back to home</a></p>
+{% endblock %}

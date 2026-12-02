@@ -1,0 +1,4 @@
+# Keep script line endings correct no matter which OS clones the repo.
+*.sh  text eol=lf
+*.bat text eol=crlf
+*.py  text eol=lf
